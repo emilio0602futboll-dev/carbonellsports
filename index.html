@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarbonellSports</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>CarbonellSports</h1>
+    <button id="btn-publicar">+ Publicar</button>
+  </header>
+
+  <nav id="categorias">
+    <!-- Aquí irán los botones de categoría: fútbol, baloncesto, tenis... -->
+  </nav>
+
+  <main>
+    <form id="form-publicar" style="display: none;">
+    <input type="text" id="input-titulo" placeholder="Titulo" required>
+    <textarea id="input-cuerpo" placeholder="¿Que quieres contar?"></textarea>
+    <select id="input-categoria">
+      <option value="futbol">Fútbol</option>
+      <option value="baloncesto">Baloncesto</option>
+      <option value="tenis">Tenis</option>
+      <option value="artes marciales mixtas">Artes marciales mixtas</option>
+    </select>
+    <button type="submit">Publicar</button>
+    </form>
+    <div id="posts">
+      <!-- Aquí JavaScript irá metiendo las tarjetas de publicaciones -->
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+   
+
+</body>
+</html>

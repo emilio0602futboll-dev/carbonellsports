@@ -1,0 +1,129 @@
+:root {
+    --color-fondo: #121212; /* negro mate color de fondo*/
+    --color-tarjeta:#1c1c1c; /* color de tarjeta */
+    --color-acento: #7cb342;       /* verde césped claro */
+    --color-texto: #e8e8e8;        /* gris muy claro, no blanco puro */
+--color-subir: #5a8f2e;   /* verde más apagado/oscuro que el acento */
+--color-bajar: #a13d3d;   /* rojo apagado, no rojo brillante tipo alerta */
+--color-texto-suave: #9a9a9a;   
+}
+
+
+body {
+ background-color: var(--color-fondo);
+ color: var(--color-texto)
+}
+
+header {
+  background-color: var(--color-tarjeta);
+  color: var(--color-acento);
+  
+}
+
+header h1 {
+    font-weight: bold,
+}
+
+.post {
+    background-color: var(--color-tarjeta);
+    border: 3px solid var(--color-acento);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom:  16px;
+}
+.post-categoria {
+  display: inline-block;      /* para que el fondo no ocupe toda la línea, solo lo que mide el texto */
+  padding: 4px 9px;                 /* espacio interno, más pequeño que en .post — piensa en 3px-6px arriba/abajo, 8px-12px lados */
+  border-radius: 10px;           /* puede ser igual que .post, o distinto para diferenciarlo — hasta valores altos (15px+) le dan forma de "píldora" */
+  font-size: 15px;                /* más pequeño que el texto normal, es una etiqueta */
+  text-transform: uppercase;   /* opcional: pone el texto en mayúsculas, común en este tipo de etiquetas */
+
+border: 1px solid var(--color-acento);
+color: var(--color-acento);
+}
+
+.btn-subir,
+.btn-bajar {
+background: transparent; /* sin fondo el boton del voto */
+border: noun; /* sin borde*/
+font-size: 15px;
+cursor: pointer;
+padding: 0;
+
+}
+
+.btn-subir {
+    color: var(--color-subir)
+
+}
+
+.btn-bajar {
+    color: var(--color-bajar)
+}
+
+
+.btn-comentarios{
+    background: none;
+    border: none;
+    color: var(--color-texto-suave);
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 7px;
+}
+
+.seccion-comentarios {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid;
+}
+
+.lista-comentarios p{
+    background-color:#3a3b39;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 6px;
+
+}
+
+.input-comentario {
+    background: var(--color-fondo);
+    border:solid 1px;
+    color: var(--color-texto);
+    padding: 7px;
+     border-radius:  5px;
+
+}
+
+.btn-enviar-comentario{
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    border: none;
+    padding: 6px 12 px;
+    border-radius: 5px;
+    cursor:pointer;
+}
+
+#btn-publicar {
+  background-color: var(--color-acento);
+  color: var(--color-fondo);
+  border: none;
+  padding: 9px 15 px;         
+  border-radius: 5px;  
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-categorias {
+  background: none;
+  border: 1px solid ;      
+  color: var(--color-texto-suave);
+  padding: 7px 13px;                  
+  border-radius: 18px;            
+  cursor: pointer;
+}
+
+.btn-categorias:hover {
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
