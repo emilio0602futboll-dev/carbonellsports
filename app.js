@@ -1,4 +1,4 @@
-const API_URL = "https://stackblitzstartersv9usyv2p-rcan--3010--017acfb7.local-credentialless.webcontainer.io";
+const API_URL = "https://carbonellsports-backend.onrender.com";
 let posts = [];
 
 async function cargarPosts() {
