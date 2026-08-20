@@ -1,48 +1,14 @@
-const postsGuardados = localStorage.getItem("carbonellsports-posts");
-const posts = postsGuardados ? JSON.parse(postsGuardados) : [
-    {
-        id: 1,
-        categoria: "futbol",
-        titulo: "España gana el mundial",
-        cuerpo: "España se consagara como el campeon mundial de futbol frente ala seleccion albiceleste",
-        autor: "Pedro miel",
-        votos: 14,
-        comentarios: [],
-    },
-    {
-        id: 2,
-        categoria: "baloncesto",
-        titulo: "Los celtics ganan el campeonato",
-        cuerpo: "Los celtics se consagara como el campeon de la liga de baloncesto frente a los lakers",
-        autor: "Maria Garcia",
-        votos: 20,
-        comentarios: []
-    },
-    {
-        id: 3,
-        categoria: "tenis",
-        titulo: "Jugador Jannik sinner gana el rolland garros ",
-        cuerpo: "El jugador Jannik sinner se consagara como el campeon del torneo de tenis",
-        autor: "Juan Perez",
-        votos: 10,
-        comentarios: []
-    },
-    {
-        id: 4,
-        categoria: "artes marciales mixtas",
-        titulo: "¿Quien es mejor Jon jones o George st pierre?",
-        cuerpo: "Una pregunta muy complicada pero ustes que opinan",
-        autor: "Emilio  Sanchez",
-        votos: 12,
-        comentarios: []
-    },
-];
+const API_URL = "https://stackblitzstartersv9usyv2p-rcan--3010--017acfb7.local-credentialless.webcontainer.io";
+let posts = [];
 
-console.log(posts);
-
-function guardarposts() {
-    localStorage.setItem("carbonellsports-posts", JSON.stringify(posts));
+async function cargarPosts() {
+  const respuesta = await fetch(`${API_URL}/posts`);
+  posts = await respuesta.json();
+  renderizarPosts(posts);
 }
+
+cargarPosts();
+
 
 const contenedorPosts = document.getElementById("posts");
 
@@ -73,14 +39,26 @@ function renderizarPosts(listaPosts) {
 
         const btnSubir = tarjeta.querySelector(".btn-subir");
         const btnBajar = tarjeta.querySelector(".btn-bajar");
-        btnSubir.addEventListener("click", () => {
-            post.votos++;
-            guardarposts();
+
+        btnSubir.addEventListener("click", async () => {
+            const respuesta = await fetch(`${API_URL}/posts/${post.id}/votos`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ direccion: 1 })
+            });
+            const postActualizado = await respuesta.json();
+            post.votos = postActualizado.votos;
             renderizarPosts(posts);
         });
-        btnBajar.addEventListener("click", () => {
-            post.votos--;
-            guardarposts();
+
+        btnBajar.addEventListener("click", async () => {
+            const respuesta = await fetch(`${API_URL}/posts/${post.id}/votos`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ direccion: -1 })
+            });
+            const postActualizado = await respuesta.json();
+            post.votos = postActualizado.votos;
             renderizarPosts(posts);
         });
 
@@ -101,18 +79,21 @@ function renderizarPosts(listaPosts) {
             listaComentarios.appendChild(p);
         });
 
-        btnEnviarComentario.addEventListener("click", () => {
+        btnEnviarComentario.addEventListener("click", async () => {
             if (inputComentario.value.trim() === "") return;
-            post.comentarios.push(inputComentario.value.trim());
-            guardarposts();
+            const respuesta = await fetch(`${API_URL}/posts/${post.id}/comentarios`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ texto: inputComentario.value.trim() })
+            });
+            const postActualizado = await respuesta.json();
+            post.comentarios = postActualizado.comentarios;
             aplicarFiltro();
         });
 
         contenedorPosts.appendChild(tarjeta);
     });
 }
-
-renderizarPosts(posts);
 
 
 const contenedorCategorias = document.getElementById("categorias");
@@ -152,21 +133,22 @@ btnPublicar.addEventListener("click", () => {
     formPublicar.style.display = formPublicar.style.display === "none" ? "block" : "none";
 });
 
-formPublicar.addEventListener("submit", (evento) => {
+formPublicar.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
-    const nuevoPost = {
-        id: Date.now(),
-        categoria: document.getElementById("input-categoria").value,
-        titulo: document.getElementById("input-titulo").value,
-        cuerpo: document.getElementById("input-cuerpo").value,
-        autor: "tu",
-        votos: 0,
-        comentarios: []
-    };
+    const respuesta = await fetch(`${API_URL}/posts`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            categoria: document.getElementById("input-categoria").value,
+            titulo: document.getElementById("input-titulo").value,
+            cuerpo: document.getElementById("input-cuerpo").value,
+            autor: "tú"
+        })
+    });
+    const nuevoPost = await respuesta.json();
 
     posts.unshift(nuevoPost);
-    guardarposts();
     aplicarFiltro();
     formPublicar.reset();
     formPublicar.style.display = "none";
