@@ -89,6 +89,7 @@ function renderizarPosts(listaPosts) {
                 body: JSON.stringify({ 
     autor: inputAutorComentario.value.trim() || "anónimo",
     texto: inputComentario.value.trim() 
+                })
             });
             const postActualizado = await respuesta.json();
             post.comentarios = postActualizado.comentarios;
