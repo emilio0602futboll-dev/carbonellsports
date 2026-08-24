@@ -32,6 +32,7 @@ function renderizarPosts(listaPosts) {
     <button class="btn-comentarios">💬 ${post.comentarios.length} comentarios</button>
     <div class="seccion-comentarios" style="display: none;">
       <div class="lista-comentarios"></div>
+      <input type="text" class="input-autor-comentario" placeholder="Tu nombre">
       <input type="text" class="input-comentario" placeholder="Escribe un comentario...">
       <button class="btn-enviar-comentario">Enviar</button>
       </div>
@@ -66,6 +67,7 @@ function renderizarPosts(listaPosts) {
         const seccionComentarios = tarjeta.querySelector(".seccion-comentarios");
         const listaComentarios = tarjeta.querySelector(".lista-comentarios");
         const inputComentario = tarjeta.querySelector(".input-comentario");
+        const inputAutorComentario = tarjeta.querySelector(".input-autor-comentario");
         const btnEnviarComentario = tarjeta.querySelector(".btn-enviar-comentario");
 
         btnComentarios.addEventListener("click", () => {
@@ -73,18 +75,20 @@ function renderizarPosts(listaPosts) {
             seccionComentarios.style.display = visible ? "none" : "block";
         });
 
-        post.comentarios.forEach(comentario => {
-            const p = document.createElement("p");
-            p.textContent = comentario;
-            listaComentarios.appendChild(p);
-        });
+       post.comentarios.forEach(comentario => {
+    const p = document.createElement("p");
+    p.textContent = `${comentario.autor}: ${comentario.texto}`;
+    listaComentarios.appendChild(p);
+});
 
         btnEnviarComentario.addEventListener("click", async () => {
             if (inputComentario.value.trim() === "") return;
             const respuesta = await fetch(`${API_URL}/posts/${post.id}/comentarios`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ texto: inputComentario.value.trim() })
+                body: JSON.stringify({ 
+    autor: inputAutorComentario.value.trim() || "anónimo",
+    texto: inputComentario.value.trim() 
             });
             const postActualizado = await respuesta.json();
             post.comentarios = postActualizado.comentarios;
@@ -143,7 +147,7 @@ formPublicar.addEventListener("submit", async (evento) => {
             categoria: document.getElementById("input-categoria").value,
             titulo: document.getElementById("input-titulo").value,
             cuerpo: document.getElementById("input-cuerpo").value,
-            autor: "tú"
+            autor: document.getElementById("input-autor").value
         })
     });
     const nuevoPost = await respuesta.json();
