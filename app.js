@@ -20,6 +20,7 @@ function renderizarPosts(listaPosts) {
         tarjeta.innerHTML = `
         <span class="post-categoria">${post.categoria}</span>
         <h2>${post.titulo}</h2>
+        ${post.imagen ? `<img src="${post.imagen}" alt="${post.titulo}" class="post-imagen">` : ''}
         <p>${post.cuerpo}</p>
         <div class="post-meta">
         <span>Publicado por: ${post.autor}</span>
@@ -102,7 +103,7 @@ function renderizarPosts(listaPosts) {
 
 
 const contenedorCategorias = document.getElementById("categorias");
-const categorias = ["todos", "futbol", "baloncesto", "tenis", "artes marciales mixtas"];
+const categorias = ["todos", "futbol", "baloncesto", "tenis", "artes marciales mixtas","noticias"];
 function renderizarCategorias() {
     contenedorCategorias.innerHTML = "";
     categorias.forEach(cat => {
