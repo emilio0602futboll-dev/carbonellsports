@@ -114,6 +114,18 @@ padding: 0;
   font-weight: bold;
 }
 
+#categorias {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 200px;
+  flex-shrink: 0;
+  background-color: var(--color-tarjeta);
+  border-radius: 8px;
+  padding: 12px;
+  position: sticky;
+  top: 20px;
+}
 .btn-categorias {
   background: none;
   border: 1px solid ;      
@@ -134,4 +146,12 @@ padding: 0;
   background-color: var(--color-fondo);
   border-radius: 6px;
   margin: 8px 0;
+}
+.layout {
+  display: flex;
+  gap: 24px;
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+  align-items: flex-start;
 }
