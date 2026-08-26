@@ -124,28 +124,46 @@ padding: 0;
 #categorias {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  width: 200px;
+  gap: 2px;
+  width: 220px;
   flex-shrink: 0;
   background-color: var(--color-tarjeta);
-  border-radius: 8px;
-  padding: 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  padding: 8px;
   position: sticky;
   top: 20px;
 }
 .btn-categorias {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   background: none;
-  border: 1px solid ;      
+  border: none;
   color: var(--color-texto-suave);
-  padding: 7px 13px;                  
-  border-radius: 18px;            
+  padding: 10px 14px;
+  border-radius: 8px;
   cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-size: 14px;
 }
 
 .btn-categorias:hover {
-  border-color: var(--color-acento);
+  background-color: var(--color-acento-suave);
   color: var(--color-acento);
 }
+
+.btn-categorias.activo {
+  background-color: var(--color-acento-suave);
+  color: var(--color-acento);
+  font-weight: bold;
+}
+
+.btn-categoria-icono {
+  font-size: 18px;
+}
+
 .post-imagen {
   width: 100%;
   max-height: 300px;
