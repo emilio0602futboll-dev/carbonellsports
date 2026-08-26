@@ -103,16 +103,27 @@ function renderizarPosts(listaPosts) {
 
 
 const contenedorCategorias = document.getElementById("categorias");
-const categorias = ["todos", "futbol", "baloncesto", "tenis", "artes marciales mixtas","noticias"];
+const categorias = [
+  { id: "todos", nombre: "Todos", icono: "🏠" },
+  { id: "futbol", nombre: "Fútbol", icono: "⚽" },
+  { id: "baloncesto", nombre: "Baloncesto", icono: "🏀" },
+  { id: "tenis", nombre: "Tenis", icono: "🎾" },
+  { id: "artes marciales mixtas", nombre: "MMA", icono: "🥋" },
+  { id: "noticias", nombre: "Noticias", icono: "📰" }
+];
 function renderizarCategorias() {
     contenedorCategorias.innerHTML = "";
     categorias.forEach(cat => {
         const btn = document.createElement("button");
-        btn.textContent = cat;
+        btn.innerHTML = `<span class="btn-categoria-icono">${cat.icono}</span> ${cat.nombre}`;
         btn.classList.add("btn-categorias");
+        if (cat.id === categoriaActiva) {
+            btn.classList.add("activo");
+        }
         btn.addEventListener("click", () => {
-            categoriaActiva = cat;
+            categoriaActiva = cat.id;
             aplicarFiltro();
+            renderizarCategorias();
         });
         contenedorCategorias.appendChild(btn);
     });
