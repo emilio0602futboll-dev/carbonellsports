@@ -33,10 +33,16 @@ header h1 {
 
 .post {
     background-color: var(--color-tarjeta);
-    border: 3px solid var(--color-acento);
-    border-radius: 10px;
+    border: 1px solid var(--color-borde);
+    border-radius: 12px;
     padding: 16px;
-    margin-bottom:  16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.15s ease;
+}
+
+.post:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 .post-categoria {
   display: inline-block;      /* para que el fondo no ocupe toda la línea, solo lo que mide el texto */
@@ -142,7 +148,7 @@ padding: 0;
   border: none;
   color: var(--color-texto-suave);
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: 4px;
   cursor: pointer;
   width: 100%;
   text-align: left;
