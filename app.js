@@ -43,7 +43,7 @@ function renderizarPosts(listaPosts) {
         const btnBajar = tarjeta.querySelector(".btn-bajar");
 
         btnSubir.addEventListener("click", async () => {
-            const respuesta = await fetch(`${API_URL}/posts/${post.id}/votos`, {
+          const respuesta = await fetch(`${API_URL}/posts/${post._id}/votos`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ direccion: 1 })
@@ -54,7 +54,7 @@ function renderizarPosts(listaPosts) {
         });
 
         btnBajar.addEventListener("click", async () => {
-            const respuesta = await fetch(`${API_URL}/posts/${post.id}/votos`, {
+         const respuesta = await fetch(`${API_URL}/posts/${post._id}/votos`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ direccion: -1 })
@@ -84,7 +84,7 @@ function renderizarPosts(listaPosts) {
 
         btnEnviarComentario.addEventListener("click", async () => {
             if (inputComentario.value.trim() === "") return;
-            const respuesta = await fetch(`${API_URL}/posts/${post.id}/comentarios`, {
+            const respuesta = await fetch(`${API_URL}/posts/${post._id}/comentarios`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ 
